@@ -1,0 +1,22 @@
+{
+  "name": "claude-eyes",
+  "displayName": "Claude Eyes",
+  "version": "0.1.0",
+  "description": "Give Claude smarter eyes for video. /see watches videos with scene-aware frame extraction and optional OCR; /skillgen scaffolds Claude Code skills from tutorial videos.",
+  "author": {
+    "name": "Jeevesh",
+    "email": "jeeveshiitj@gmail.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "vision",
+    "ffmpeg",
+    "yt-dlp",
+    "skills",
+    "tutorial",
+    "ocr",
+    "whisper",
+    "multimodal"
+  ]
+}
