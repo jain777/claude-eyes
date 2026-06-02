@@ -3,9 +3,6 @@
 
 Also fetches English subtitles (manual first, then auto-generated) in VTT
 format so transcript.parse_vtt can use them without needing Whisper.
-
-Ported from bradautomates/claude-video; no functional change beyond
-namespace messages.
 """
 from __future__ import annotations
 

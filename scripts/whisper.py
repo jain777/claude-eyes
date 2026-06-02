@@ -7,8 +7,6 @@ the rest of the pipeline (filter_range, format_transcript) doesn't care where
 the transcript came from.
 
 Pure stdlib — no `pip install groq` or `pip install openai` needed.
-
-Ported from bradautomates/claude-video with config-dir rename.
 """
 from __future__ import annotations
 

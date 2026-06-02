@@ -5,28 +5,29 @@ Give Claude Code smarter eyes for video. Two skills, one plugin:
 - **`/claude-eyes:see`** — watch a video (URL or local file) and answer questions about it. Scene-aware frame extraction with perceptual deduplication keeps token cost low; optional OCR replaces expensive high-res frame inspection for text-heavy content; contact-sheet preview mode summarizes long videos in a single image.
 - **`/claude-eyes:skillgen`** — watch a tutorial or demo video and scaffold a runnable Claude Code skill from it.
 
-This is a from-scratch rewrite inspired by [bradautomates/claude-video](https://github.com/bradautomates/claude-video), with the following improvements over fixed-fps sampling:
+Designed to spend as few image tokens as possible on long or static video, while staying accurate:
 
-| | claude-video (`/watch`) | claude-eyes (`/see`) |
-|---|---|---|
-| Frame sampling | Blind fixed-fps | Scene-change + min-cadence after mpdecimate dedup |
-| Per-frame timestamps | `i / fps` (wrong when sampling is non-uniform) | PTS-in-filename via `-frame_pts 1` |
-| Long-video preview | None — sparse full scan | One `tile=4x6` contact sheet (~1k vision tokens) |
-| OCR | None | Optional `tesseract` pass; auto-on for text-related questions |
-| Transcript input | Captions → Whisper only | `--transcript` accepts user-supplied VTT/SRT/JSON/TXT first |
-| Cache | None | sha256-keyed under `${CLAUDE_PLUGIN_DATA}/cache` |
-| Skill-from-video | — | `/skillgen` scaffolds a working SKILL.md + plugin.json |
+| Capability | How claude-eyes does it |
+|---|---|
+| Frame sampling | Scene-change + minimum-cadence selection after `mpdecimate` perceptual dedup — one ffmpeg pass, no duplicate frames in static stretches |
+| Per-frame timestamps | PTS-in-filename via `-frame_pts 1`, correct even when sampling is non-uniform |
+| Long-video preview | One `tile=4x6` contact sheet (~1k vision tokens) to orient before spending on full extraction |
+| OCR | Optional `tesseract` pass; auto-on for text-related questions, so on-screen text is read cheaply instead of via high-res frames |
+| Transcript input | `--transcript` accepts user-supplied VTT/SRT/JSON/TXT first; falls back to captions, then Whisper |
+| Cache | sha256-keyed under `${CLAUDE_PLUGIN_DATA}/cache` — re-runs skip download and extraction |
+| Skill-from-video | `/skillgen` scaffolds a working SKILL.md + plugin.json from a tutorial |
 
 ## Install
 
 ```bash
-/plugin install /Users/jeeveshj/Desktop/Projects/claude-eyes
+/plugin install https://github.com/jain777/claude-eyes
 ```
 
-Or from a git remote:
+Or from a local clone:
 
 ```bash
-/plugin install <git-url-of-this-repo>
+git clone https://github.com/jain777/claude-eyes
+/plugin install ./claude-eyes
 ```
 
 First-run preflight installs `ffmpeg` and `yt-dlp` on macOS via Homebrew; prints exact install commands on Linux/Windows. `tesseract` is optional (enables `--ocr`). A Whisper API key (Groq preferred, OpenAI fallback) is only needed if the video has no captions AND you didn't pass `--transcript`.

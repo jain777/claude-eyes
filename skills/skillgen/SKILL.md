@@ -84,7 +84,7 @@ others.
 
 Write the body to a temp file using the Write tool. **No frontmatter** — the
 scaffold adds it. Match the structure of well-written skills (the `see` skill
-itself, or the `bradautomates/claude-video` reference is a good template):
+in this plugin is a good template):
 
 ```markdown
 # {{name}} — {{one-line purpose}}

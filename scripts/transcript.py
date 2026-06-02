@@ -13,7 +13,7 @@ Internal segment shape: {"start": float, "end": float, "text": str}.
 
 YouTube auto-subs emit rolling-duplicate cues (each line appears 2–3 times as
 it scrolls). The VTT parser dedupes consecutive identical / prefix-extending
-cues and merges their time ranges, ported from bradautomates/claude-video.
+cues and merges their time ranges.
 """
 from __future__ import annotations
 

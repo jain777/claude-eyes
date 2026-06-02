@@ -100,8 +100,8 @@ file using the Write tool. Use this structure:
 - ...
 ```
 
-Match the prose style of bradautomates/claude-video — concise, action-oriented,
-specific exit-code → action tables, no "I will now do X" filler.
+Keep the prose concise and action-oriented — specific exit-code → action
+tables, no "I will now do X" filler.
 
 ## 4. Scaffold
 
